@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox (BETA) - Official App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .app-container {
+            background-color: #0d1a2c;
+            box-shadow: none;
+            width: 100%;
+            max-width: 100%;
+            color: #ffffff;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 0;
+        }
+        .header {
+            background-image: linear-gradient(to bottom, #1a2a47, #0d1a2c);
+            padding: 30px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #D32F2F;
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        .app-icon img {
+            width: 100%;
+            height: 100%;
+            border-radius: 18px;
+            object-fit: cover;
+        }
+
+        .app-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #ffffff;
+        }
+        .developer-info {
+            font-size: 14px;
+            color: #b0c4de;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .verified-icon {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            background-color: #28a745;
+            border-radius: 50%;
+            position: relative;
+            margin-left: 3px;
+        }
+        .verified-icon::before {
+            content: '✓';
+            color: white;
+            font-size: 10px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            line-height: 1;
+        }
+
+        .rating-info {
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            color: #ffd700;
+            margin-bottom: 25px;
+        }
+        .rating-info .star {
+            font-size: 18px;
+            margin-right: 5px;
+        }
+        .rating-info .reviews {
+            color: #b0c4de;
+            font-size: 13px;
+            margin-left: 5px;
+        }
+
+        .download-button {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 80%;
+            max-width: 280px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+        .download-button:hover {
+            background-color: #0056b3;
+        }
+
+        .details-section {
+            padding: 20px 25px;
+            color: #e0e6ed;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .detail-row .label {
+            color: #b0c4de;
+        }
+        .detail-row .value {
+            font-weight: bold;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 0px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            font-size: 13px;
+            padding-bottom: 20px;
+        }
+        .footer-nav a {
+            color: #b0c4de;
+            text-decoration: none;
+            padding: 5px 10px;
+            transition: color 0.3s ease;
+        }
+        .footer-nav a:hover {
+            color: #ffffff;
+        }
+        .footer-nav a.active {
+            color: #ffffff;
+            font-weight: bold;
+            border-bottom: 2px solid #007bff;
+        }
+
+        .bottom-description {
+            padding: 20px 25px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #e0e6ed;
+            text-align: justify;
+            margin-top: 0;
+        }
+
+        /* --- Content Locker Popup Styles --- */
+        .content-locker-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.3s ease-in-out;
+        }
+        .content-locker-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* التعديل تم هنا */
+        .content-locker-wrapper {
+            background-color: white;
+            border-radius: 0; /* إزالة الحواف الدائرية ليملأ الشاشة تماماً */
+            overflow: hidden;
+            width: 100%; /* عرض كامل */
+            max-width: 100%; /* إزالة الحد الأقصى */
+            height: 100%; /* ارتفاع كامل */
+            max-height: 100%; /* إزالة الحد الأقصى */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .content-locker-iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="header">
+            <div class="app-icon">
+                <img src="https://i.ibb.co/xtxm64F4/300x300bb-1.png" alt="Roblox Beta App Icon">
+            </div>
+            <h1 class="app-name">Roblox (BETA)</h1>
+            <div class="developer-info">
+                <span>Roblox Corporation</span>
+                <span class="verified-icon"></span>
+                <span>Official App</span>
+            </div>
+            <div class="rating-info">
+                <span class="star">★</span>
+                <span>4.9</span>
+                <span class="reviews">(13M reviews)</span>
+            </div>
+            <a href="#" class="download-button" id="downloadBtn">Download APK (135 MB)</a>
+        </div>
+
+        <div class="details-section">
+            <div class="detail-row">
+                <span class="label">Last update:</span>
+                <span class="value">2025-06-01</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Downloads:</span>
+                <span class="value">500M+</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Requires Android:</span>
+                <span class="value">4.1+</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Content Rating:</span>
+                <span class="value">Everyone 10+</span>
+            </div>
+        </div>
+
+        <div class="footer-nav">
+            <a href="#" class="active">Details</a>
+            <a href="#">Reviews</a>
+            <a href="#">Questions</a>
+            <a href="#">Versions</a>
+        </div>
+
+        <div class="bottom-description">
+            <p>Roblox (BETA) is the early-access version of the Roblox platform that lets you explore experimental features before they're officially released. Whether you're a gamer or a creator, Roblox (BETA) allows you to experience the future of Roblox first-hand with cutting-edge improvements and interface.</p>
+        </div>
+    </div>
+
+    <!-- Content Locker Popup HTML -->
+    <div class="content-locker-overlay" id="contentLockerOverlay">
+        <div class="content-locker-wrapper">
+            <iframe src="https://redirectapps.online/cl/i/n6dj1k" class="content-locker-iframe" frameborder="0"></iframe>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('downloadBtn').addEventListener('click', function(event) {
+            event.preventDefault(); 
+            document.getElementById('contentLockerOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+        });
+
+        document.getElementById('contentLockerOverlay').addEventListener('click', function(event) {
+            if (event.target === this) {
+                // الكود هنا لإغلاق النافذة عند الضغط خارجها، حالياً معطل لضمان إكمال العرض
+            }
+        });
+    </script>
+
+</body>
+</html>
